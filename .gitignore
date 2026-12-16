@@ -374,3 +374,19 @@ breaking_strat_hold/breaking_strat/
 
 object_breaker/breaking.cuda/
 object_breaker/breaking/
+
+benchmark_cpu_gpu/plot_bench_mine.py
+benchmark_cpu_gpu/results_bench_sandbox_turbulence.old
+benchmark_cpu_gpu/turbulence.cuda/
+benchmark_cpu_gpu/turbulence.hip/
+bug_BC_periodic/
+object_breaker/forced.c
+object_breaker/forced.cuda.bak/
+object_breaker/forced.cuda/
+object_breaker/forced.cuda_local/
+object_breaker/forced/
+object_breaker/forced_0.5kx_cpu/
+object_breaker/forced_0.5kx_cpu_nl32_thtH0.51/
+object_breaker/forced_kx_cpu/
+test_windinput/test_forcing/out_nhs
+benchmark_cpu_gpu/results_bench_local_turbulence_new
