@@ -31,7 +31,8 @@ E0th = rho * g * (Hskp / kp / 4) ** 2 * L0**2
 data = {
     "decay": np.loadtxt("PM_decay.cuda/out", skiprows=1),
     # "hold": np.loadtxt("PM_seastate_hold.cuda_dev/out", skiprows=1),
-    "hold": np.loadtxt("PM_seastate_hold.cuda_release/out", skiprows=1),
+    # "hold": np.loadtxt("PM_seastate_hold.cuda_release/out", skiprows=1),
+    "hold": np.loadtxt("PM_seastate_hold.cuda/out", skiprows=1),
     # "constant": np.loadtxt("PM_seastate.cuda/out", skiprows=1),
 }
 colors = {"hold": "r", "decay": "k", "constant": "orange"}
@@ -110,19 +111,19 @@ fig.savefig("energy.png")
 
 # ==============================================
 print("\n-> Computing current drift")
+if False:
+    ds = xr.open_dataset(
+        "PM_seastate_hold.cuda_release/out.nc",
+        # "PM_seastate_hold.cuda_dev/out.nc",
+        chunks={"time": 1, "x": -1, "y": -1},
+    )
 
-ds = xr.open_dataset(
-    "PM_seastate_hold.cuda_release/out.nc",
-    # "PM_seastate_hold.cuda_dev/out.nc",
-    chunks={"time": 1, "x": -1, "y": -1},
-)
+    Qu = (ds.h * ds["u.x"]).sum(dim=("level")) / ds.h.sum(dim=("level"))
+    Qu = Qu.mean(dim=["x", "y"])
 
-Qu = (ds.h * ds["u.x"]).sum(dim=("level")) / ds.h.sum(dim=("level"))
-Qu = Qu.mean(dim=["x", "y"])
-
-fig, ax = plt.subplots(figsize=(3, 3), constrained_layout=True, dpi=200)
-ax.plot(ds.time / T0, Qu, c="k")
-ax.set_ylabel("mean drift (m/s)")
-ax.set_xlabel("t/T0")
-fig.savefig("mean_drift_u.png")
+    fig, ax = plt.subplots(figsize=(3, 3), constrained_layout=True, dpi=200)
+    ax.plot(ds.time / T0, Qu, c="k")
+    ax.set_ylabel("mean drift (m/s)")
+    ax.set_xlabel("t/T0")
+    fig.savefig("mean_drift_u.png")
 plt.show()
